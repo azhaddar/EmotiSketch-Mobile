@@ -6,7 +6,7 @@ import {
 } from 'react-native';
 import Animated, {
   useSharedValue, useAnimatedStyle, useAnimatedScrollHandler,
-  interpolate, Extrapolation, runOnJS, useAnimatedRef,
+  interpolate, Extrapolation, runOnJS, useAnimatedRef, type SharedValue,
 } from 'react-native-reanimated';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { supabase } from '../lib/supabaseClient';
@@ -43,7 +43,7 @@ function GalleryCard({
 }: {
   sketch: Sketch;
   index: number;
-  scrollX: Animated.SharedValue<number>;
+  scrollX: SharedValue<number>;
   cardW: number;
   cardH: number;
   itemW: number;

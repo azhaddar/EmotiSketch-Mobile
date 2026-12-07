@@ -64,7 +64,8 @@ export function NotificationHandler() {
     });
 
     return () => {
-      if (responseSub.current) Notifications.removeNotificationSubscription(responseSub.current);
+      // removeNotificationSubscription() was removed from expo-notifications; a subscription now removes itself.
+      responseSub.current?.remove();
     };
   }, []);
 
