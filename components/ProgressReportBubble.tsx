@@ -93,13 +93,14 @@ function LineChart({
   const paths = useMemo(() => {
     if (n < 2) return [];
     return EMOTIONS.map(e => {
-      const p = Skia.Path.Make();
+      // Skia paths are immutable since Skia 2.x, so lines are drawn with a PathBuilder and then turned into a path.
+      const b = Skia.PathBuilder.Make();
       data.forEach((pt, i) => {
         const x = xOf(i);
         const y = yOf(pt[e]);
-        i === 0 ? p.moveTo(x, y) : p.lineTo(x, y);
+        i === 0 ? b.moveTo(x, y) : b.lineTo(x, y);
       });
-      return { e, path: p, color: EMOTION_COLORS[e].text };
+      return { e, path: b.detach(), color: EMOTION_COLORS[e].text };
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, width, height]);

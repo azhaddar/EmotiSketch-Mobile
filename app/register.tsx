@@ -72,7 +72,7 @@ export default function RegisterScreen() {
       style={s.root}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-      <StatusBar barStyle="dark-content" backgroundColor="#F7F7F5" />
+      <StatusBar barStyle="dark-content" />
 
       {/* Success Modal */}
       <Modal visible={showSuccess} transparent animationType="fade">
