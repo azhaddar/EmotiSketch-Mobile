@@ -115,7 +115,7 @@ export function UploadBottomSheet({ visible, patients, onSelectChild, onClose }:
 
 const s = StyleSheet.create({
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(0,0,0,0.38)',
   },
   sheet: {

@@ -778,7 +778,7 @@ function SketchGlassModal({
 
 const gm = StyleSheet.create({
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(4, 7, 22, 0.88)',
   },
   container: {

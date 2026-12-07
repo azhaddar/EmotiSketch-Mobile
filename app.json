@@ -37,7 +37,8 @@
           "cameraPermission": "EmotiSketch needs camera access to photograph your drawing.",
           "photosPermission": "EmotiSketch needs photo library access to upload drawings."
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "extra": {
       "router": {},

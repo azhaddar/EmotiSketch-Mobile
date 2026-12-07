@@ -1389,7 +1389,7 @@ const dex = StyleSheet.create({
   imgWrap: { width: 80, height: 80, position: "relative" },
   img: { width: 80, height: 80 },
   silhouette: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: "rgba(10,8,15,0.88)",
     borderRadius: 8,
   },

@@ -184,7 +184,7 @@ const s = StyleSheet.create({
   },
   coverImage:   { width: '100%', height: '100%' },
   coverDim: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(0,0,0,0.35)',
   },
   coverOverlay: {
