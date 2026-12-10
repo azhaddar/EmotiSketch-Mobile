@@ -4,6 +4,7 @@ import {
   StyleSheet, ActivityIndicator, Alert, RefreshControl,
   Modal, TextInput, KeyboardAvoidingView, Platform,
 } from 'react-native';
+import { confirmAction } from '../lib/confirm';
 import { useRouter } from 'expo-router';
 import { supabase } from '../lib/supabaseClient';
 import { useApp } from '../contexts/AppContext';
@@ -132,10 +133,7 @@ export default function Dashboard() {
   }
 
   async function handleSignOut() {
-    Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Sign Out', style: 'destructive', onPress: async () => { await signOut(); router.replace('/login'); } },
-    ]);
+    confirmAction('Sign Out', 'Are you sure you want to sign out?', 'Sign Out', async () => { await signOut(); router.replace('/login'); });
   }
 
   function openAddModal() {

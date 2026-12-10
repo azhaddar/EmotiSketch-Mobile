@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, ActivityIndicator, Alert, RefreshControl,
 } from 'react-native';
+import { confirmAction } from '../../lib/confirm';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { supabase } from '../../lib/supabaseClient';
@@ -76,10 +77,7 @@ export default function TherapistHome() {
   }
 
   async function handleSignOut() {
-    Alert.alert('Sign Out', 'Are you sure?', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Sign Out', style: 'destructive', onPress: async () => { await signOut(); router.replace('/login'); } },
-    ]);
+    confirmAction('Sign Out', 'Are you sure?', 'Sign Out', async () => { await signOut(); router.replace('/login'); });
   }
 
   const firstName = profile?.full_name?.split(' ')[0] ?? 'Therapist';
