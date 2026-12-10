@@ -17,11 +17,18 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  // The spinner shows straight away so the tap visibly does something while
+  // the Google window opens, and the button cannot be tapped twice.
   const handleGoogle = async () => {
+    setGoogleLoading(true);
     try {
       if (await signInWithGoogle()) router.replace('/');
     } catch (e: any) {
       Alert.alert('Google sign-in failed', e?.message ?? String(e));
+    } finally {
+      setGoogleLoading(false);
     }
   };
 
@@ -107,9 +114,16 @@ export default function LoginScreen() {
         </View>
 
         {/* Google */}
-        <TouchableOpacity style={s.socialBtn} activeOpacity={0.8} onPress={handleGoogle}>
-          <Ionicons name="logo-google" size={18} color="#4285F4" />
-          <Text style={s.socialBtnText}>Continue with Google</Text>
+        <TouchableOpacity
+            style={[s.socialBtn, googleLoading && { opacity: 0.6 }]}
+            activeOpacity={0.5}
+            onPress={handleGoogle}
+            disabled={googleLoading}
+          >
+          {googleLoading
+              ? <ActivityIndicator size="small" color="#4285F4" />
+              : <Ionicons name="logo-google" size={18} color="#4285F4" />}
+          <Text style={s.socialBtnText}>{googleLoading ? 'Opening Google...' : 'Continue with Google'}</Text>
         </TouchableOpacity>
 
         {/* Apple */}

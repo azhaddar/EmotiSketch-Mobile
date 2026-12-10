@@ -13,11 +13,18 @@ const NAVY = '#1A1F3C';
 export default function RegisterScreen() {
   const router = useRouter();
 
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  // The spinner shows straight away so the tap visibly does something while
+  // the Google window opens, and the button cannot be tapped twice.
   const handleGoogle = async () => {
+    setGoogleLoading(true);
     try {
       if (await signInWithGoogle()) router.replace('/');
     } catch (e: any) {
       Alert.alert('Google sign-in failed', e?.message ?? String(e));
+    } finally {
+      setGoogleLoading(false);
     }
   };
   const [firstName, setFirstName] = useState('');
@@ -112,9 +119,16 @@ export default function RegisterScreen() {
           <Text style={s.title}>Create an{'\n'}account</Text>
 
           {/* Google */}
-          <TouchableOpacity style={s.googleBtn} activeOpacity={0.8} onPress={handleGoogle}>
-            <Ionicons name="logo-google" size={18} color="#4285F4" />
-            <Text style={s.googleBtnText}>Sign in with Google</Text>
+          <TouchableOpacity
+            style={[s.googleBtn, googleLoading && { opacity: 0.6 }]}
+            activeOpacity={0.5}
+            onPress={handleGoogle}
+            disabled={googleLoading}
+          >
+            {googleLoading
+              ? <ActivityIndicator size="small" color="#4285F4" />
+              : <Ionicons name="logo-google" size={18} color="#4285F4" />}
+            <Text style={s.googleBtnText}>{googleLoading ? 'Opening Google...' : 'Sign in with Google'}</Text>
           </TouchableOpacity>
 
           {/* Divider */}
