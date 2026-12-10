@@ -38,7 +38,8 @@
           "photosPermission": "EmotiSketch needs photo library access to upload drawings."
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "extra": {
       "router": {},

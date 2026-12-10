@@ -6,7 +6,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { supabase } from '../lib/supabaseClient';
+import { supabase, signInWithGoogle } from '../lib/supabaseClient';
 
 const NAVY = '#1A1F3C';
 
@@ -16,6 +16,14 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  const handleGoogle = async () => {
+    try {
+      if (await signInWithGoogle()) router.replace('/');
+    } catch (e: any) {
+      Alert.alert('Google sign-in failed', e?.message ?? String(e));
+    }
+  };
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -99,7 +107,7 @@ export default function LoginScreen() {
         </View>
 
         {/* Google */}
-        <TouchableOpacity style={s.socialBtn} activeOpacity={0.8}>
+        <TouchableOpacity style={s.socialBtn} activeOpacity={0.8} onPress={handleGoogle}>
           <Ionicons name="logo-google" size={18} color="#4285F4" />
           <Text style={s.socialBtnText}>Continue with Google</Text>
         </TouchableOpacity>

@@ -6,12 +6,20 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { supabase } from '../lib/supabaseClient';
+import { supabase, signInWithGoogle } from '../lib/supabaseClient';
 
 const NAVY = '#1A1F3C';
 
 export default function RegisterScreen() {
   const router = useRouter();
+
+  const handleGoogle = async () => {
+    try {
+      if (await signInWithGoogle()) router.replace('/');
+    } catch (e: any) {
+      Alert.alert('Google sign-in failed', e?.message ?? String(e));
+    }
+  };
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -104,7 +112,7 @@ export default function RegisterScreen() {
           <Text style={s.title}>Create an{'\n'}account</Text>
 
           {/* Google */}
-          <TouchableOpacity style={s.googleBtn} activeOpacity={0.8}>
+          <TouchableOpacity style={s.googleBtn} activeOpacity={0.8} onPress={handleGoogle}>
             <Ionicons name="logo-google" size={18} color="#4285F4" />
             <Text style={s.googleBtnText}>Sign in with Google</Text>
           </TouchableOpacity>
